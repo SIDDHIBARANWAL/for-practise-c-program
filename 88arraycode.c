@@ -1,33 +1,45 @@
 #include <stdio.h>
 
 int main() {
-    int a[10][10], r, c, i, j, col1, col2, temp;
+    int row, col, c1, c2, i, j, temp;
 
-    printf("Enter rows and columns: ");
-    scanf("%d %d", &r, &c);
+    printf("Enter number of rows: ");
+    scanf("%d", &row);
+
+    printf("Enter number of columns: ");
+    scanf("%d", &col);
+
+    int a[row][col];
 
     printf("Enter matrix elements:\n");
-    for(i = 0; i < r; i++) {
-        for(j = 0; j < c; j++) {
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < col; j++) {
             scanf("%d", &a[i][j]);
         }
     }
 
-    printf("Enter two columns to swap: ");
-    scanf("%d %d", &col1, &col2);
+    printf("Enter two column numbers to swap: ");
+    scanf("%d %d", &c1, &c2);
 
-    col1--;
-    col2--;
+    /* Convert to 0-based indexes */
+    c1--;
+    c2--;
 
-    for(i = 0; i < r; i++) {
-        temp = a[i][col1];
-        a[i][col1] = a[i][col2];
-        a[i][col2] = temp;
+    if (c1 < 0 || c2 < 0 || c1 >= col || c2 >= col) {
+        printf("Invalid column number.\n");
+        return 1;
+    }
+
+    /* Swap the selected columns */
+    for (i = 0; i < row; i++) {
+        temp = a[i][c1];
+        a[i][c1] = a[i][c2];
+        a[i][c2] = temp;
     }
 
     printf("Matrix after swapping columns:\n");
-    for(i = 0; i < r; i++) {
-        for(j = 0; j < c; j++) {
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < col; j++) {
             printf("%d ", a[i][j]);
         }
         printf("\n");
